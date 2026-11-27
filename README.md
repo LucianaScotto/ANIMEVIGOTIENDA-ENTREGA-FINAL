@@ -1,112 +1,82 @@
-# ANIMEVIGO — Implementación de Interfaz con Biblioteca de Componentes UI (Ejercicio 5)
+# ANIMEVIGO — Tienda Online de Anime (Proyecto Módulo 6)
 
-Aplicación web front-end para la tienda online de cultura anime **ANIMEVIGO**, desarrollada con **React**, **TypeScript**, **Tailwind CSS** y la biblioteca de componentes **NextUI (`@nextui-org/react`)** a partir del prototipo diseñado previamente en Figma.
+Aplicación web front-end para la tienda online de cultura anime **ANIMEVIGO** (Vigo), desarrollada con **React**, **TypeScript**, **Tailwind CSS** y la biblioteca de componentes **NextUI (`@nextui-org/react`)** a partir del prototipo diseñado en Figma, y desplegada en producción mediante **GitHub Pages**.
+
+---
+
+## 🌐 URL Pública de la Aplicación
+
+Puedes acceder a la tienda desplegada en producción en el siguiente enlace:
+👉 **[https://lucianascotto.github.io/ANIMEVIGOTIENDA-ENTREGA-FINAL/](https://lucianascotto.github.io/ANIMEVIGOTIENDA-ENTREGA-FINAL/)**
 
 ---
 
 ## 1. Selección y Justificación de la Biblioteca UI
 
-Para este ejercicio se evaluaron **Material UI**, **Radix UI** y **NextUI**, seleccionando finalmente **NextUI (`@nextui-org/react`)** por los siguientes motivos:
+Para el desarrollo de la interfaz se evaluaron **Material UI**, **Radix UI** y **NextUI**, seleccionando finalmente **NextUI (`@nextui-org/react`)** por los siguientes motivos:
 
-* **Integración nativa con Tailwind CSS:** Permite combinar componentes predefinidos con clases utilitarias mediante la propiedad `classNames`, conservando la estética editorial del prototipo original sin conflictos de especificidad CSS.
-* **Accesibilidad integrada (React Aria):** Componentes como `Navbar`, `Modal`, `Input` y `RadioGroup` incluyen gestión de foco, navegación por teclado y atributos ARIA de fábrica.
-* **Fidelidad visual al diseño en Figma:** A diferencia de Material UI (que impone el sistema visual *Material Design*), NextUI facilita adaptar radios, tipografías personalizadas y la paleta cromática propia de ANIMEVIGO.
+- **Integración nativa con Tailwind CSS:** Permite combinar componentes predefinidos con clases utilitarias mediante la propiedad `classNames`, conservando la estética editorial del prototipo original sin conflictos de especificidad CSS.
+- **Accesibilidad integrada (React Aria):** Componentes como `Navbar`, `Modal`, `Input` y `RadioGroup` incluyen gestión de foco, navegación por teclado y atributos ARIA de fábrica.
+- **Fidelidad visual al diseño en Figma:** A diferencia de Material UI (que impone el sistema visual *Material Design*), NextUI facilita adaptar radios, tipografías personalizadas y la paleta cromática propia de ANIMEVIGO.
 
 ---
 
 ## 2. Stack Tecnológico
 
-* **Framework:** React 18 + TypeScript
-* **Empaquetador:** Vite
-* **Biblioteca de Componentes UI:** NextUI (`@nextui-org/react`) + Framer Motion
-* **Estilos:** Tailwind CSS v3 + PostCSS
+- **Framework:** React 18 + TypeScript
+- **Empaquetador:** Vite
+- **Biblioteca de Componentes UI:** NextUI (`@nextui-org/react`) + Framer Motion
+- **Estilos:** Tailwind CSS v3 + PostCSS
+- **Despliegue:** GitHub Pages (`gh-pages`)
 
 ---
 
 ## 3. Requisitos Previos
 
-Antes de configurar o ejecutar el proyecto en un entorno local, asegúrate de tener instalado:
+Antes de configurar, ejecutar o desplegar el proyecto en un entorno local, asegúrate de tener instalado:
 
-* **Node.js** (versión `18.0` o superior)
-* **npm** (versión `9.0` o superior, incluido con Node.js)
+- **Node.js** (versión `18.0` o superior)
+- **npm** (versión `9.0` o superior, incluido con Node.js)
+- **Git** configurado con acceso al repositorio en GitHub
 
 ---
 
-## 4. Proceso de Configuración desde Cero
+## 4. Documentación de Personalizaciones y Funcionalidad
 
-Si deseas reproducir la configuración del entorno realizada durante el desarrollo:
+Para adaptar los componentes estándar de NextUI a la identidad visual definida en Figma para ANIMEVIGO, se implementaron las siguientes vistas y ajustes:
 
-1. **Creación del proyecto base con Vite:**
+- **Envoltura global (`NextUIProvider`):** Toda la aplicación está encapsulada dentro de `<NextUIProvider>` para habilitar el sistema de temas y transiciones.
+- **Barra de navegación (`Navbar` + `Input` + `Badge`):**
+  - Personalizada con fondo translúcido crema (`bg-[#f4f0e8]/95`) y borde inferior sutil (`isBordered`).
+  - Buscador (`Input`) ajustado mediante `classNames={{ inputWrapper }}` para filtrar productos en tiempo real por nombre o categoría.
+  - Contador dinámico `<Badge isInvisible={cartCount === 0}>` en color terracota (`#b5492a`) que muestra las unidades acumuladas en el carrito.
+- **Catálogo y tarjetas de producto (`Card` + `Chip` + `Button`):**
+  - Filtrado por categorías (*Todos*, *Funkos*, *Camisetas*, *Mangas*).
+  - Tarjetas estructuradas con `<CardBody>` y `<CardFooter>`, proporción de imagen 4:5 y etiquetas `<Chip>` superpuestas para novedades y disponibilidad semántica (`En stock` / `Agotado`).
+  - Botones de acción (`<Button radius="full">`) en verde bosque (`#173e35`) con transición a terracota (`#b5492a`) y bloqueo automático (`isDisabled={!product.inStock}`) en artículos agotados.
+- **Flujo completo de compra (`Modal`, `Input` y `RadioGroup`):**
+  - Vista de detalle de producto con selector de cantidad y productos similares.
+  - Ventana emergente `<Modal>` de confirmación al añadir artículos.
+  - Carrito interactivo inicializado vacío (`[]`) con ajuste de unidades y cálculo automático de subtotales.
+  - Formulario de *checkout* con selección de método de entrega (recogida gratis en tienda o envío 24h en Vigo por +4 €), validación de campos obligatorios y pantalla final de confirmación.
+
+---
+
+## 5. Pasos para Ejecutar en Local
+
+1. **Clonar el repositorio:**
    ```bash
-   npm create vite@latest ANIMEVIGOTIENDA -- --template react
-   cd ANIMEVIGOTIENDA
-Instalación de NextUI, animaciones y Tailwind CSS v3:
-Bash
-
-npm install @nextui-org/react framer-motion
-npm install -D tailwindcss@3 postcss autoprefixer
-npx tailwindcss init -p
-Configuración de tailwind.config.js:
-Se registró el directorio de temas de NextUI en content, se añadieron los colores corporativos de ANIMEVIGO (#f4f0e8 crema, #fcfaf5 papel, #173e35 verde bosque y #b5492a terracota), la familia tipográfica Playfair Display y el plugin nextui().
-Configuración de estilos globales (src/index.css) y fuentes (index.html):
-Se incluyeron las directivas @tailwind base;, @tailwind components; y @tailwind utilities; en src/index.css, así como la carga de Google Fonts (Playfair Display e Inter) en index.html.
-5. Pasos para Ejecutar la Aplicación
-
-Para levantar el proyecto tras descomprimir el archivo .zip:
-
-Abrir una terminal en la carpeta raíz del proyecto (ANIMEVIGOTIENDA, donde se encuentra package.json).
-Instalar las dependencias del proyecto:
-Bash
-
-npm install
-Iniciar el servidor de desarrollo de Vite:
-Bash
-
-npm run dev
-Abrir en el navegador:
-Accede a la URL local mostrada en la terminal (por defecto: http://localhost:5173).
-6. Documentación de Personalizaciones Realizadas
-
-Para adaptar los componentes estándar de NextUI a la identidad visual definida en Figma para ANIMEVIGO, se aplicaron los siguientes ajustes:
-
-Envoltura global (NextUIProvider): Toda la aplicación está encapsulada dentro de <NextUIProvider> para habilitar el sistema de temas y transiciones.
-Barra de navegación (Navbar + Input + Badge):
-Se personalizó con fondo translúcido crema (bg-[#f4f0e8]/95) y borde inferior sutil (isBordered).
-Se ajustó el buscador (Input) mediante classNames={{ inputWrapper }} para eliminar la sombra por defecto y aplicar borde redondeado (radius="full").
-Se configuró <Badge isInvisible={cartCount === 0}> en color terracota (#b5492a) para mostrar el contador dinámico de unidades únicamente cuando el usuario añade productos.
-Tarjetas de producto (Card + Chip + Button):
-Se estructuraron con <CardBody> y <CardFooter> manteniendo proporción de imagen 4:5 y efecto de escala al pasar el cursor.
-Se superpusieron dos etiquetas <Chip>: una superior izquierda para destacar novedades/últimas piezas y otra superior derecha semántica (color="success" / color="danger") para indicar disponibilidad (En stock / Agotado).
-Los botones de acción (<Button radius="full">) utilizan el verde bosque #173e35 con transición a #b5492a y bloqueo automático (isDisabled={!product.inStock}) en artículos sin existencias.
-Flujo completo de compra (Modal, Input y RadioGroup):
-Se implementó una ventana <Modal> de confirmación al añadir productos, vista de detalle con selector de cantidad, carrito interactivo inicializado vacío ([]) y formulario de pago con validación de campos obligatorios y cálculo dinámico de gastos de envío (0 € recogida en tienda / +4 € entrega en 24h).
-7. Estructura del Proyecto Entregado
-
-Plaintext
-
-
-
-ANIMEVIGOTIENDA/
-
+   git clone [https://github.com/LucianaScotto/ANIMEVIGOTIENDA-ENTREGA-FINAL.git](https://github.com/LucianaScotto/ANIMEVIGOTIENDA-ENTREGA-FINAL.git)
+   cd ANIMEVIGOTIENDA-ENTREGA-FINAL
+   ANIMEVIGOTIENDA-ENTREGA-FINAL/
 ├── public/
-
 ├── src/
-
-│ ├── App.jsx # Componentes NextUI, vistas y lógica de estado de la tienda
-
-│ ├── index.css # Directivas de Tailwind CSS
-
-│ └── main.jsx # Punto de entrada de React
-
-├── index.html # Documento HTML base y carga de tipografías
-
-├── package.json # Dependencias y scripts de ejecución
-
-├── postcss.config.js # Configuración de PostCSS
-
-├── tailwind.config.js # Tema personalizado y plugin de NextUI
-
-├── vite.config.js # Configuración del servidor Vite
-
-└── README.md # Documentación del proyecto
-
+│   ├── App.tsx            # Componentes NextUI, tipado TypeScript, vistas y lógica de estado
+│   ├── index.css          # Directivas de Tailwind CSS
+│   └── main.jsx           # Punto de entrada de React
+├── index.html             # Documento HTML base y carga de tipografías
+├── package.json           # Dependencias, homepage y scripts de despliegue (gh-pages)
+├── postcss.config.js      # Configuración de PostCSS
+├── tailwind.config.js     # Tema personalizado y plugin de NextUI
+├── vite.config.ts         # Configuración de Vite con base '/ANIMEVIGOTIENDA-ENTREGA-FINAL/'
+└── README.md              # Documentación del proyecto y guía de despliegue
